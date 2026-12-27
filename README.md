@@ -4,7 +4,7 @@ Questionnaire de personnalité, d'émotions et d'attention pour le contexte prof
 
 ## Utilisation
 
-**[Passer le test en ligne](https://titi211179.github.io/verdictif-pro/verdictif-pro-v5_4-corrige.html)**, ou sur votre ordinateur :
+**[Page d'accueil](https://titi211179.github.io/verdictif-pro/)** · **[Passer le test en ligne](https://titi211179.github.io/verdictif-pro/verdictif-pro-v5_4-corrige.html)**, ou sur votre ordinateur :
 
 1. Téléchargez [verdictif-pro-v5_4-corrige.html](verdictif-pro-v5_4-corrige.html).
 2. Ouvrez le fichier dans un navigateur récent, de préférence sur ordinateur.
