@@ -1264,16 +1264,8 @@
         <span class="dot"></span>CAPTEURS ACTIFS v5.4
     </div>
 
-    <!-- Script de validation RGPD (doit être avant le formulaire) -->
+    <!-- Script de démarrage (doit être avant le formulaire) -->
     <script>
-        // Variables globales pour le consentement
-        var consentData = {
-            accepted: false,
-            timestamp: null,
-            signature: null,
-            checkboxes: { info: false, data: false, honest: false, conditions: false }
-        };
-        
         // BASE DE DONNÉES DES POSTES PAR SECTEUR avec TYPE
         var JOBS_BY_SECTOR = {
             tech: { name: 'Tech / IT / Digital', jobs: [
@@ -1776,59 +1768,9 @@
             }
         }
         
-        // Fonction de validation du formulaire de consentement
-        function validateConsentForm() {
-            var cb1 = document.getElementById('consent-info');
-            var cb2 = document.getElementById('consent-data');
-            var cb3 = document.getElementById('consent-honest');
-            var cb4 = document.getElementById('consent-conditions');
-            var signature = document.getElementById('consent-signature');
-            var btnAccept = document.getElementById('btn-accept-consent');
-            
-            if (!cb1 || !cb2 || !cb3 || !cb4 || !signature || !btnAccept) return;
-            
-            var allChecked = cb1.checked && cb2.checked && cb3.checked && cb4.checked;
-            var hasSigned = signature.value.trim().length >= 3;
-            
-            btnAccept.disabled = !(allChecked && hasSigned);
-            
-            // Mettre à jour consentData
-            consentData.checkboxes = {
-                info: cb1.checked,
-                data: cb2.checked,
-                honest: cb3.checked,
-                conditions: cb4.checked
-            };
-        }
-        
-        // Accepter le consentement
-        function acceptConsent() {
-            var signature = document.getElementById('consent-signature');
-            if (!signature || signature.value.trim().length < 3) {
-                alert('Veuillez entrer votre nom complet pour valider votre consentement.');
-                return;
-            }
-            
-            consentData.accepted = true;
-            consentData.timestamp = new Date().toISOString();
-            consentData.signature = signature.value.trim();
-            
-            console.log('Consentement accepté:', consentData);
-            
-            // Passer à l'écran de bienvenue
+        // Passer de l'accueil à l'écran de bienvenue
+        function startTest() {
             switchScreen('screen-welcome');
-        }
-        
-        // Refuser le consentement
-        function refuseConsent() {
-            if (confirm('Êtes-vous sûr de vouloir refuser de participer à cette évaluation ?\n\nVotre décision sera enregistrée et aucune donnée ne sera collectée.')) {
-                consentData.accepted = false;
-                consentData.timestamp = new Date().toISOString();
-                consentData.signature = 'REFUSÉ';
-                
-                console.log('Consentement refusé:', consentData);
-                switchScreen('screen-refused');
-            }
         }
         
         // Fonction pour changer d'écran
@@ -1841,25 +1783,6 @@
                 window.scrollTo(0, 0);
             }
         }
-        
-        // Initialiser la date au chargement
-        function initConsentDate() {
-            var dateField = document.getElementById('consent-date');
-            if (dateField && !dateField.value) {
-                var now = new Date();
-                var dateStr = now.toLocaleDateString('fr-FR');
-                var timeStr = now.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
-                dateField.value = dateStr + ' à ' + timeStr;
-            }
-        }
-        
-        // Exécuter dès que possible
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initConsentDate);
-        } else {
-            setTimeout(initConsentDate, 100);
-        }
-        window.addEventListener('load', initConsentDate);
         
         // Variable globale pour le candidat
         var candidate = {};
@@ -3069,226 +2992,20 @@
     </script>
 
     <div class="container">
-        <!-- SCREEN: Consentement RGPD -->
+        <!-- SCREEN: Accueil -->
         <div class="screen active" id="screen-consent">
             <div class="header">
                 <div class="logo-badge">
-                    <div class="logo-icon">🔒</div>
-                    <div class="logo"><span>VERDICTIF PRO v5.4</span></div>
-                </div>
-                <p style="color: var(--text-secondary); font-size: 0.9rem;">Consentement et Informations Légales — RGPD</p>
-            </div>
-
-            <div class="card" style="max-height: 70vh; overflow-y: auto;">
-                <h3 style="margin-bottom: 20px; font-size: 1.1rem; color: var(--accent-primary); display: flex; align-items: center; gap: 10px;">
-                    <span>📋</span> FORMULAIRE DE CONSENTEMENT — ÉVALUATION PSYCHOMÉTRIQUE
-                </h3>
-                
-                <!-- Introduction -->
-                <div style="padding: 15px; background: rgba(0, 212, 180, 0.1); border-radius: 10px; border-left: 4px solid var(--accent-primary); margin-bottom: 20px;">
-                    <p style="font-size: 0.9rem; margin-bottom: 10px;">
-                        <strong>Objet de l'évaluation :</strong> Vous êtes invité(e) à participer à une évaluation psychométrique dans le cadre d'un processus de recrutement, de mobilité interne ou de développement professionnel.
-                    </p>
-                    <p style="font-size: 0.9rem;">
-                        Cette évaluation, réalisée via l'outil <strong>VERDICTIF PRO v5.4</strong>, vise à analyser vos compétences comportementales, cognitives et votre profil de personnalité professionnelle.
-                    </p>
-                </div>
-
-                <!-- Nature des données collectées -->
-                <div style="margin-bottom: 20px;">
-                    <h4 style="color: var(--accent-secondary); margin-bottom: 12px; font-size: 0.95rem;">📊 1. Nature des données collectées</h4>
-                    <div style="padding: 12px; background: var(--bg-elevated); border-radius: 8px; font-size: 0.85rem;">
-                        <p style="margin-bottom: 8px;">Les données suivantes seront collectées et traitées :</p>
-                        <ul style="margin-left: 20px; line-height: 1.8;">
-                            <li><strong>Données d'identification :</strong> Nom, prénom</li>
-                            <li><strong>Données professionnelles :</strong> Secteur d'activité, type de poste, niveau d'expérience</li>
-                            <li><strong>Résultats psychométriques :</strong> Profil de personnalité (MBTI, Big Five, DISC), intelligence émotionnelle, fondements moraux</li>
-                            <li><strong>Résultats cognitifs :</strong> Mémoire de travail, raisonnement logique, contrôle attentionnel</li>
-                            <li><strong>Données comportementales :</strong> Temps de réponse, patterns de décision, indicateurs de stress (collectés de manière anonymisée)</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Finalités du traitement -->
-                <div style="margin-bottom: 20px;">
-                    <h4 style="color: var(--accent-secondary); margin-bottom: 12px; font-size: 0.95rem;">🎯 2. Finalités du traitement</h4>
-                    <div style="padding: 12px; background: var(--bg-elevated); border-radius: 8px; font-size: 0.85rem;">
-                        <ul style="margin-left: 20px; line-height: 1.8;">
-                            <li>Évaluation de l'adéquation entre votre profil et le poste visé</li>
-                            <li>Identification de vos forces et axes de développement</li>
-                            <li>Aide à la décision dans le cadre du processus RH</li>
-                            <li>Accompagnement personnalisé de votre parcours professionnel</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Base légale et RGPD -->
-                <div style="margin-bottom: 20px;">
-                    <h4 style="color: var(--accent-secondary); margin-bottom: 12px; font-size: 0.95rem;">⚖️ 3. Base légale du traitement (RGPD)</h4>
-                    <div style="padding: 12px; background: var(--bg-elevated); border-radius: 8px; font-size: 0.85rem;">
-                        <p style="margin-bottom: 10px;">Conformément au <strong>Règlement Général sur la Protection des Données (RGPD - UE 2016/679)</strong> et à la <strong>Loi Informatique et Libertés</strong>, ce traitement repose sur :</p>
-                        <ul style="margin-left: 20px; line-height: 1.8;">
-                            <li><strong>Article 6.1.a :</strong> Votre consentement explicite, libre et éclairé</li>
-                            <li><strong>Article 9.2.a :</strong> Consentement explicite pour le traitement de données sensibles (profil psychologique)</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Destinataires -->
-                <div style="margin-bottom: 20px;">
-                    <h4 style="color: var(--accent-secondary); margin-bottom: 12px; font-size: 0.95rem;">👥 4. Destinataires des données</h4>
-                    <div style="padding: 12px; background: var(--bg-elevated); border-radius: 8px; font-size: 0.85rem;">
-                        <p>Les résultats de votre évaluation seront accessibles uniquement aux personnes habilitées :</p>
-                        <ul style="margin-left: 20px; line-height: 1.8;">
-                            <li>Le service des Ressources Humaines de l'entreprise</li>
-                            <li>Le(s) manager(s) impliqué(s) dans le processus de recrutement</li>
-                            <li>Vous-même, sur simple demande</li>
-                        </ul>
-                        <p style="margin-top: 10px; color: var(--accent-primary);"><strong>Aucune donnée ne sera transmise à des tiers sans votre accord préalable.</strong></p>
-                        <p style="margin-top: 10px;">Cette page utilise GoatCounter pour mesurer sa fréquentation et charge des polices depuis Google. Vos réponses et vos résultats ne leur sont pas transmis.</p>
-                        <p style="margin-top: 10px;"><strong>Ce test est gratuit.</strong> Vos réponses et votre rapport restent sur votre ordinateur : l'auteur du test ne reçoit et ne sauvegarde aucune de ces données. Les personnes citées ci-dessus n'y ont accès que si vous leur transmettez votre rapport.</p>
-                    </div>
-                </div>
-
-                <!-- Durée de conservation -->
-                <div style="margin-bottom: 20px;">
-                    <h4 style="color: var(--accent-secondary); margin-bottom: 12px; font-size: 0.95rem;">🗓️ 5. Durée de conservation</h4>
-                    <div style="padding: 12px; background: var(--bg-elevated); border-radius: 8px; font-size: 0.85rem;">
-                        <p>L'auteur du test ne conserve aucune donnée. Si vous transmettez votre rapport à une entreprise, c'est elle qui fixe et vous indique sa durée de conservation.</p>
-                    </div>
-                </div>
-
-                <!-- Vos droits -->
-                <div style="margin-bottom: 20px;">
-                    <h4 style="color: var(--accent-secondary); margin-bottom: 12px; font-size: 0.95rem;">✋ 6. Vos droits</h4>
-                    <div style="padding: 12px; background: var(--bg-elevated); border-radius: 8px; font-size: 0.85rem;">
-                        <p style="margin-bottom: 10px;">Conformément au RGPD, vous disposez des droits suivants :</p>
-                        <ul style="margin-left: 20px; line-height: 1.8;">
-                            <li><strong>Droit d'accès :</strong> Obtenir une copie de vos données et résultats</li>
-                            <li><strong>Droit de rectification :</strong> Corriger des données inexactes</li>
-                            <li><strong>Droit à l'effacement :</strong> Demander la suppression de vos données</li>
-                            <li><strong>Droit d'opposition :</strong> Vous opposer au traitement de vos données</li>
-                            <li><strong>Droit à la portabilité :</strong> Recevoir vos données dans un format structuré</li>
-                            <li><strong>Droit de retrait du consentement :</strong> Retirer votre consentement à tout moment</li>
-                        </ul>
-                        <p style="margin-top: 10px;">Pour exercer ces droits, contactez le service RH ou le Délégué à la Protection des Données (DPO) de l'entreprise.</p>
-                    </div>
-                </div>
-
-                <!-- Caractère facultatif -->
-                <div style="margin-bottom: 20px;">
-                    <h4 style="color: var(--accent-secondary); margin-bottom: 12px; font-size: 0.95rem;">ℹ️ 7. Caractère facultatif</h4>
-                    <div style="padding: 12px; background: rgba(245, 158, 11, 0.1); border-radius: 8px; font-size: 0.85rem; border-left: 4px solid var(--accent-mirror);">
-                        <p><strong>Votre participation à cette évaluation est volontaire.</strong> Le refus de participer n'entraînera aucune conséquence négative automatique sur votre candidature, qui sera alors évaluée selon les autres critères du processus de recrutement.</p>
-                    </div>
-                </div>
-
-                <!-- Sécurité des données -->
-                <div style="margin-bottom: 20px;">
-                    <h4 style="color: var(--accent-secondary); margin-bottom: 12px; font-size: 0.95rem;">🔐 8. Sécurité des données</h4>
-                    <div style="padding: 12px; background: var(--bg-elevated); border-radius: 8px; font-size: 0.85rem;">
-                        <p>Des mesures techniques et organisationnelles appropriées sont mises en œuvre pour protéger vos données contre tout accès non autorisé, perte, destruction ou altération.</p>
-                    </div>
-                </div>
-
-                <!-- Décision automatisée (NOUVEAU) -->
-                <div style="margin-bottom: 20px;">
-                    <h4 style="color: var(--accent-secondary); margin-bottom: 12px; font-size: 0.95rem;">🤖 9. Décision automatisée (Article 22 RGPD)</h4>
-                    <div style="padding: 12px; background: rgba(245, 158, 11, 0.1); border-radius: 8px; font-size: 0.85rem; border-left: 4px solid var(--accent-mirror);">
-                        <p style="margin-bottom: 8px;"><strong>Important :</strong> Ce test génère un profil et des recommandations de manière automatisée.</p>
-                        <p style="margin-bottom: 8px;">Conformément à l'article 22 du RGPD, <strong>aucune décision produisant des effets juridiques ou vous affectant de manière significative n'est prise sur le seul fondement de ce traitement automatisé</strong>.</p>
-                        <p>Les résultats constituent un <strong>outil d'aide à la décision</strong> et non une évaluation définitive. Toute décision finale impliquera une intervention humaine.</p>
-                    </div>
-                </div>
-
-                <!-- Cases à cocher -->
-                <div style="margin-top: 25px; padding: 20px; background: linear-gradient(135deg, rgba(0, 212, 180, 0.1), rgba(139, 92, 246, 0.1)); border-radius: 12px; border: 2px solid var(--accent-primary);">
-                    <h4 style="color: var(--accent-primary); margin-bottom: 15px; font-size: 1rem;">✅ CONSENTEMENT</h4>
-                    
-                    <div style="margin-bottom: 15px;">
-                        <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font-size: 0.9rem;">
-                            <input type="checkbox" id="consent-info" onchange="validateConsentForm()" style="width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent-primary);">
-                            <span>J'ai lu et compris les informations ci-dessus concernant le traitement de mes données personnelles dans le cadre de cette évaluation psychométrique.</span>
-                        </label>
-                    </div>
-                    
-                    <div style="margin-bottom: 15px;">
-                        <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font-size: 0.9rem;">
-                            <input type="checkbox" id="consent-data" onchange="validateConsentForm()" style="width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent-primary);">
-                            <span>Je consens librement au traitement de mes données personnelles et résultats d'évaluation, y compris les données relatives à mon profil psychologique, dans les conditions décrites ci-dessus.</span>
-                        </label>
-                    </div>
-                    
-                    <div style="margin-bottom: 15px;">
-                        <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font-size: 0.9rem;">
-                            <input type="checkbox" id="consent-honest" onchange="validateConsentForm()" style="width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent-primary);">
-                            <span>Je m'engage à répondre honnêtement et spontanément aux questions posées, en sachant que les résultats reflèteront mon profil réel.</span>
-                        </label>
-                    </div>
-
-                    <div style="margin-bottom: 15px;">
-                        <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font-size: 0.9rem;">
-                            <input type="checkbox" id="consent-conditions" onchange="validateConsentForm()" style="width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent-primary);">
-                            <span>Je confirme passer ce test dans des conditions optimales (environnement calme, sans interruption, temps suffisant).</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Signature électronique -->
-                <div style="margin-top: 20px; padding: 15px; background: var(--bg-elevated); border-radius: 10px;">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">Nom complet (signature électronique) *</label>
-                            <input type="text" class="form-input" id="consent-signature" oninput="validateConsentForm()" placeholder="Entrez votre nom complet">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Date</label>
-                            <input type="text" class="form-input" id="consent-date" readonly>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Boutons -->
-                <div style="display: flex; gap: 15px; justify-content: center; margin-top: 25px; flex-wrap: wrap;">
-                    <button class="btn btn-secondary" onclick="refuseConsent()" style="min-width: 180px;">
-                        ❌ Je refuse de participer
-                    </button>
-                    <button class="btn btn-omega" id="btn-accept-consent" onclick="acceptConsent()" disabled style="min-width: 180px;">
-                        ✅ J'accepte et je commence
-                    </button>
-                </div>
-
-                <!-- Mention légale -->
-                <div style="margin-top: 20px; text-align: center; font-size: 0.75rem; color: var(--text-muted);">
-                    <p>En cas de réclamation, vous pouvez contacter la CNIL (Commission Nationale de l'Informatique et des Libertés) : <a href="https://www.cnil.fr" target="_blank" style="color: var(--accent-primary);">www.cnil.fr</a></p>
-                    <p style="margin-top: 5px;">Document conforme au RGPD (UE 2016/679) et à la Loi n°78-17 du 6 janvier 1978 modifiée</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- SCREEN: Refus -->
-        <div class="screen" id="screen-refused">
-            <div class="header">
-                <div class="logo-badge">
-                    <div class="logo-icon">🔒</div>
+                    <div class="logo-icon">🧬</div>
                     <div class="logo"><span>VERDICTIF PRO v5.4</span></div>
                 </div>
             </div>
             <div class="card" style="text-align: center; padding: 40px;">
-                <div style="font-size: 4rem; margin-bottom: 20px;">🚫</div>
-                <h3 style="color: var(--status-error); margin-bottom: 15px;">Participation refusée</h3>
-                <p style="color: var(--text-secondary); margin-bottom: 25px;">
-                    Vous avez choisi de ne pas participer à cette évaluation.<br>
-                    Aucune donnée n'a été collectée ni enregistrée.
-                </p>
-                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 25px;">
-                    Si vous changez d'avis, vous pouvez fermer cette page et redemander un nouveau lien d'évaluation auprès du service RH.
-                </p>
-                <div style="padding: 15px; background: rgba(245, 158, 11, 0.1); border-radius: 10px; border: 1px solid var(--accent-mirror);">
-                    <p style="font-size: 0.85rem; color: var(--text-secondary);">
-                        <strong>Note :</strong> Votre candidature sera évaluée selon les autres critères du processus de recrutement.
-                    </p>
-                </div>
+                <h3 style="color: var(--accent-primary); margin-bottom: 20px;">Ce test est gratuit</h3>
+                <p style="margin-bottom: 12px;">Il se charge et fonctionne dans le navigateur de votre ordinateur.</p>
+                <p style="margin-bottom: 25px;">Vos réponses et votre rapport restent sur votre ordinateur : je ne stocke rien.</p>
+                <button class="btn btn-omega" onclick="startTest()">Commencer le test</button>
+                <p style="margin-top: 25px; font-size: 0.75rem; color: var(--text-muted);">La page charge un compteur de visites (GoatCounter) et des polices Google. Vos réponses ne leur sont pas transmises.</p>
             </div>
         </div>
 
@@ -4170,7 +3887,7 @@
             <footer>
                 <p>VERDICTIF PRO v5.4 — Protocole OMEGA v1.5 COMPLET & Attention Testing</p>
                 <p>Architecture by Thierry DJEBOURI (TDJ) — 2025</p>
-                <p style="font-size: 0.7rem; margin-top: 8px; color: var(--text-muted);">Document conforme RGPD (UE 2016/679) • Outil d'aide à la décision</p>
+                <p style="font-size: 0.7rem; margin-top: 8px; color: var(--text-muted);">Outil d'aide à la décision</p>
             </footer>
         </div>
     </div>
@@ -4255,12 +3972,6 @@
         // Architecture by Thierry DJEBOURI (TDJ)
         // ==========================================
 
-        // ==========================================
-        // CONSENTEMENT RGPD
-        // ==========================================
-        
-        // consentData, initConsentForm, validateConsentForm, acceptConsent et refuseConsent
-        // sont tous définis dans le script inline en haut de page
 
         // ==========================================
         // VARIABLES GLOBALES
@@ -8229,48 +7940,6 @@
             </div>
         </div>
 
-        <!-- ATTESTATION DE CONSENTEMENT -->
-        <div class="section" style="background: linear-gradient(135deg, #f8fafc, #f1f5f9); border: 2px solid #94a3b8;">
-            <h2 class="section-title" style="color: #475569;">🔒 Attestation de Consentement RGPD</h2>
-            
-            <div style="padding: 20px; background: white; border-radius: 12px; margin-bottom: 20px;">
-                <p style="margin-bottom: 15px;">Conformément au Règlement Général sur la Protection des Données (RGPD - UE 2016/679), le candidat a donné son consentement explicite pour la réalisation de cette évaluation psychométrique.</p>
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
-                    <div style="padding: 15px; background: #f8fafc; border-radius: 8px;">
-                        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 5px;">Nom du candidat</p>
-                        <p style="font-weight: 700; color: #1e293b;">${candidate.name}</p>
-                    </div>
-                    <div style="padding: 15px; background: #f8fafc; border-radius: 8px;">
-                        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 5px;">Signature électronique</p>
-                        <p style="font-weight: 700; color: #1e293b;">${consentData.signature || candidate.name}</p>
-                    </div>
-                    <div style="padding: 15px; background: #f8fafc; border-radius: 8px;">
-                        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 5px;">Date et heure du consentement</p>
-                        <p style="font-weight: 700; color: #1e293b;">${consentData.timestamp ? new Date(consentData.timestamp).toLocaleString('fr-FR') : dateTime}</p>
-                    </div>
-                    <div style="padding: 15px; background: #f8fafc; border-radius: 8px;">
-                        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 5px;">Statut du consentement</p>
-                        <p style="font-weight: 700; color: #22c55e;">✅ ACCEPTÉ</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div style="padding: 15px; background: #e0f2fe; border-radius: 10px; border-left: 4px solid #0284c7;">
-                <p style="font-size: 0.85rem; margin-bottom: 10px;"><strong>Le candidat a confirmé avoir :</strong></p>
-                <ul style="font-size: 0.85rem; margin-left: 20px; line-height: 1.8;">
-                    <li>✅ Lu et compris les informations relatives au traitement des données</li>
-                    <li>✅ Consenti au traitement des données personnelles et résultats d'évaluation</li>
-                    <li>✅ Accepté de répondre honnêtement aux questions</li>
-                    <li>✅ Confirmé passer le test dans des conditions optimales</li>
-                </ul>
-            </div>
-            
-            <div style="margin-top: 20px; padding: 15px; background: #fef3c7; border-radius: 10px; border-left: 4px solid #f59e0b;">
-                <p style="font-size: 0.8rem;"><strong>Droits du candidat (RGPD) :</strong> Accès, rectification, effacement, opposition, portabilité, retrait du consentement. Contact : Service RH ou DPO de l'entreprise.</p>
-            </div>
-        </div>
-
         <!-- SECTION CONFIDENTIELLE: INDICATEURS DE FIABILITÉ -->
         <div class="section" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border: 2px solid #f59e0b; margin-top: 30px;">
             <h2 class="section-title" style="color: #92400e;">🔐 INDICATEURS DE FIABILITÉ DES RÉPONSES</h2>
@@ -8336,7 +8005,7 @@
 
         <div class="footer">
             <p style="font-size: 1.1rem; font-weight: 600; color: #4c51bf;">VERDICTIF PRO v5.4</p>
-            <p>Protocole OMEGA v1.5 + Behavioral Analytics + Tests Cognitifs Avancés + RGPD</p>
+            <p>Protocole OMEGA v1.5 + Behavioral Analytics + Tests Cognitifs Avancés</p>
             <p style="margin-top: 5px;">Architecture by Thierry DJEBOURI (TDJ) — 2025</p>
             <p style="margin-top: 15px; font-size: 0.85rem;">
                 Rapport généré le ${dateTime}<br>
@@ -8345,8 +8014,7 @@
             </p>
             <p style="margin-top: 15px; font-size: 0.75rem; color: #9ca3af;">
                 Ce rapport est confidentiel et destiné uniquement à la personne évaluée et aux professionnels RH autorisés.<br>
-                Les résultats constituent un outil d'aide à la décision et non une évaluation définitive (Art. 22 RGPD).<br>
-                Document conforme au RGPD (UE 2016/679) — Consentement horodaté et archivé
+                Les résultats constituent un outil d'aide à la décision et non une évaluation définitive.
             </p>
         </div>
     </div>
