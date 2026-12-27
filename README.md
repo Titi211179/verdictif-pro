@@ -1,6 +1,6 @@
 # Verdictif Pro v5.4
 
-Questionnaire de personnalité, d'émotions et d'attention pour le contexte professionnel (protocole OMEGA v1.5). Une seule page HTML, en français, sans installation.
+Questionnaire de personnalité, d'émotions et d'attention pour le contexte professionnel (protocole OMEGA v1.5). Une seule page HTML, en français, sans installation. **Gratuit.**
 
 ## Utilisation
 
@@ -19,7 +19,7 @@ Mode d'emploi : [VERDICTIF_PRO_V5.4_Notice.pdf](VERDICTIF_PRO_V5.4_Notice.pdf)
 
 ## Données
 
-- Les réponses sont traitées dans le navigateur. Le code ne contient pas d'envoi des réponses à un serveur.
+- Les réponses et le rapport restent sur l'ordinateur de l'utilisateur. L'auteur du test ne reçoit et ne sauvegarde aucune de ces données.
 - La page charge des polices Google Fonts et un compteur de visites GoatCounter. Pour retirer ce compteur, supprimez la balise `data-goatcounter` à la fin du fichier.
 - Les rapports téléchargés contiennent des données personnelles sensibles : ne les ajoutez jamais à ce dépôt.
 
@@ -29,4 +29,4 @@ Les résultats sont indicatifs. Ils ne constituent ni un diagnostic psychologiqu
 
 ## Droits
 
-© 2025-2026 Thierry Djebouri (TDJ). Tous droits réservés. La publication du code n'accorde aucune licence d'utilisation, de copie ou de modification.
+© 2025-2026 Thierry Djebouri (TDJ). Tous droits réservés. Passer le test est gratuit. La copie, la modification et la redistribution du code ne sont pas autorisées sans accord.
