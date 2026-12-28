@@ -1,6 +1,6 @@
 # Verdictif Pro v5.4
 
-Questionnaire de personnalité, d'émotions et d'attention pour le contexte professionnel (protocole OMEGA v1.5). Une seule page HTML, en français, sans installation. **Gratuit et open source.** Créé par Thierry Djebouri en 2 jours de codage avec Claude Opus 4.7.
+Questionnaire de personnalité, d'émotions et d'attention pour le contexte professionnel (protocole OMEGA v1.5). Une seule page HTML, en français, sans installation. **Gratuit et open source.** Créé par Thierry Djebouri avec Claude Opus.
 
 ## Utilisation
 
@@ -31,6 +31,6 @@ Les résultats sont indicatifs. Ils ne constituent ni un diagnostic psychologiqu
 
 ## Auteur et licence
 
-Créé par **Thierry Djebouri** en 2 jours de codage avec Claude Opus 4.7.
+Créé par **Thierry Djebouri** avec Claude Opus.
 
 Logiciel libre, open source et gratuit, sous [licence MIT](LICENSE). Partout dans le monde, chacun peut le copier, l'utiliser, le modifier et le partager, en conservant la mention de l'auteur.
